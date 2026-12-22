@@ -1,0 +1,133 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup Credit Control SINDI</title>
+<meta name="claude:search" content="Demo mockup layar detail SO sampai parameter fitur credit control SINDI untuk tim developer. Bisa mencoba persetujuan Sales Order, notifikasi, laporan, dashboard piutang, dan parameter.">
+<style>
+:root{color-scheme:light;--card:#fff;--ink:#17211e;--mut:#66716d;--line:#e6e9e7;--acc:#a13b3b;--ok:#1f6b4f;--pri:#1f4d3f;--soft:#f4f7f5;--gold:#b0904f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 Inter,'Segoe UI',system-ui,-apple-system,sans-serif}main{max-width:920px;margin:auto;padding:32px 20px 56px}
+h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 8px}.mut{color:var(--mut);font-size:.9rem}
+.orn{width:56px;height:3px;border-radius:2px;background:var(--gold);margin:16px 0}
+button,select,input,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;max-width:100%}
+button{cursor:pointer;font-weight:500;transition:background .2s,transform .2s,box-shadow .2s}button:hover:not(:disabled){background:var(--soft);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-current=true],.pri,button[aria-current=true]:hover,.pri:hover:not(:disabled){background:var(--pri);border-color:var(--pri);color:#fff}
+#demo{padding:10px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(31,77,63,.25)}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0;padding:5px;background:var(--soft);border-radius:14px}nav button{flex:1 1 auto;border:0;background:transparent}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0;box-shadow:0 4px 18px rgba(23,33,30,.05)}
+.ok,.bad{font-weight:600}.ok{color:var(--ok)}.bad{color:var(--acc)}b.ok,b.bad{display:inline-block;padding:0 10px;border-radius:999px;font-size:.85rem;background:#eaf4ef}b.bad{background:#f9ecec}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;white-space:nowrap}th{background:var(--soft);color:var(--mut);font-weight:600}
+textarea{display:block;width:100%;min-height:80px;box-sizing:border-box;margin-top:6px}label{display:block;margin:12px 0}label select,label input{margin-left:8px}@media(max-width:520px){label select,label input{display:block;width:100%;margin:4px 0 0;box-sizing:border-box}}.bar{height:12px;border-radius:6px;background:var(--pri);margin:4px 0 16px}
+#flow{display:block;width:100%;min-width:520px;margin:20px 0 4px;font-size:13px}#flow path.l{fill:none;stroke:#a58a55;stroke-width:2;stroke-linecap:round;transition:stroke .5s}#flow rect{fill:#fff;stroke:#2f4a41;transition:fill .5s}#flow text{fill:#23282b;text-anchor:middle;transition:fill .5s}#flow g.on rect{fill:#2f4a41}#flow g.on text{fill:#fff}#flow path.l.on{stroke:#2f4a41;stroke-dasharray:8 6;animation:jalan 1s linear infinite}@keyframes jalan{to{stroke-dashoffset:-14}}@keyframes muncul{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){#view,#flow path{animation:none!important}}
+.veil{position:fixed;z-index:20;background:rgba(20,30,28,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:all .45s ease}
+#ring{position:fixed;z-index:21;border:3px solid #a58a55;border-radius:8px;box-shadow:0 0 0 5px rgba(165,138,85,.3);transition:all .45s ease}
+#tip{position:fixed;z-index:22;left:50%;transform:translateX(-50%);width:min(380px,calc(100% - 24px));box-sizing:border-box;background:#fff;color:#23282b;border-radius:10px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.3);transition:top .45s ease;max-height:60%;overflow:auto}
+#tip h3{margin:0 0 4px;font:400 1.1rem Georgia,serif}#tip p{margin:6px 0}#tip small{display:block;color:#5d6668;border-top:1px solid #eadfc6;padding-top:6px;margin-bottom:8px}#tip button{background:#fff;color:#23282b;margin-right:4px}
+@media(prefers-reduced-motion:reduce){.veil,#ring,#tip{transition:none}}
+</style></head><body><main>
+<h1>Mockup Credit Control SINDI (CR-2026-031)</h1>
+<div class="mut">Demo untuk developer. Data contoh per 10 Desember 2026, tidak tersimpan. Acuan resmi tetap SRS.</div>
+<div class="orn" aria-hidden="true"></div>
+<button id="demo" class="pri">Jalankan demo</button>
+<div class="wrap"><svg id="flow" viewBox="0 0 720 200" role="img" aria-label="Alur SO: input, cek otomatis, lolos ke gudang, atau terblokir lalu diputuskan approver">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a58a55"/></marker></defs>
+<g marker-end="url(#ah)"><path id="p1" class="l" d="M120 100H158"/><path id="p2" class="l" d="M215 78C215 20 280 30 350 30H588"/><path id="p3" class="l" d="M215 122C215 170 240 160 288 160"/><path id="p4" class="l" d="M400 160H438"/><path id="p5" class="l" d="M495 138C500 80 540 45 588 42"/><path id="p6" class="l" d="M550 160H588"/></g>
+<g id="ns"><rect x="10" y="78" width="110" height="44" rx="22"/><text x="65" y="105">Input SO</text></g><g id="nc"><rect x="160" y="78" width="110" height="44" rx="22"/><text x="215" y="105">Cek otomatis</text></g><g id="ng"><rect x="590" y="8" width="120" height="44" rx="22"/><text x="650" y="35">Gudang kirim</text></g><g id="nt"><rect x="290" y="138" width="110" height="44" rx="22"/><text x="345" y="165">Terblokir</text></g><g id="na"><rect x="440" y="138" width="110" height="44" rx="22"/><text x="495" y="165">Approver</text></g><g id="nd"><rect x="590" y="138" width="120" height="44" rx="22"/><text x="650" y="165">Ditolak</text></g>
+<text x="390" y="22">Lolos</text><text x="215" y="185">Kena aturan</text><text x="530" y="80">Disetujui</text></svg></div>
+<label>Masuk sebagai <select id="role"><option>Salesman</option><option selected>Supervisor AR</option><option>Manager Keuangan</option></select></label>
+<nav id="nav"></nav><div id="view"></div></main>
+<script>
+const $=s=>document.querySelector(s),rp=n=>'Rp '+n.toLocaleString('id-ID');
+const so=[
+{id:'SO-CONTOH-01',toko:'Swalayan Sumber Rejeki',n:18800000,st:'Terblokir',why:'Melebihi limit Rp 15.220.000',type:'limit',ar:56420000,lim:60000000},
+{id:'SO-CONTOH-02',toko:'Toko Contoh A (fiktif)',n:2000000,st:'Terblokir',why:'Invoice lewat jatuh tempo 20 hari, sisa Rp 1.000.000',type:'telat',ar:1000000,lim:10000000},
+{id:'SO-CONTOH-03',toko:'Toko Contoh B (fiktif)',n:1500000,st:'Terblokir',why:'Blokir keras: tunggakan 75 hari',type:'keras',ar:3000000,lim:10000000},
+{id:'SO-CONTOH-04',toko:'Toko Makmur Jaya',n:3000000,st:'Dirilis',why:'Lolos: sisa Rp 37.800, lewat 4 hari',type:'',ar:4287800,lim:25000000}];
+const log=[],notif=[],par={'Toleransi (hari)':14,'Ambang sisa (Rp)':50000,'Blokir keras (hari)':60,'Batas A (Rp, contoh)':5000000,'Batas waktu (jam kerja)':4},hist=[];
+let baru,tab=6,pick=0,msg='';
+const tabs=['Detail SO','Notifikasi','Approval','Laporan','Dashboard','Parameter','Input SO','Hasil'];
+const role=()=>$('#role').value;
+const table=(h,r)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">Belum ada data. Putuskan SO di tab Approval.</td></tr>`}</table></div>`;
+const chooser=()=>`<label>Pilih SO <select id="pick">${so.map((s,i)=>`<option value="${i}" ${i==pick?'selected':''}>${s.id} - ${s.toko} (${s.st})</option>`).join('')}</select></label>`;
+const card=s=>`<div class="box warn"><b>${s.toko}</b><br>${s.id}, ${rp(s.n)}<br>Status: <b class="${s.st=='Terblokir'||s.st=='Ditolak'?'bad':'ok'}">${s.st}</b><br>${s.why}<br><span class="mut">Piutang ${rp(s.ar)}, limit ${rp(s.lim)}</span></div>`;
+function may(s){
+ if(s.st!='Terblokir')return 'SO ini tidak sedang terblokir.';
+ if(role()=='Salesman')return 'Salesman tidak bisa memutuskan, hanya memberi rekomendasi.';
+ if(role()=='Supervisor AR'&&(s.type!='telat'||s.ar>par['Batas A (Rp, contoh)']))return 'Di luar kewenangan Supervisor AR. Harus Manager Keuangan.';
+ return ''}
+const views=[
+()=>chooser()+card(so[pick])+(so[pick].st=='Terblokir'?'<p>Target keputusan: 4 jam kerja.</p><textarea id="rek" placeholder="Rekomendasi salesman (status tidak berubah)"></textarea><button data-a="rek">Kirim rekomendasi</button>':'')+'<p class="mut">FR-SO-02, FR-SO-07</p>',
+()=>(notif.map(n=>`<div class="box">${n}</div>`).join('')||'<div class="box">Belum ada notifikasi baru. Putuskan SO di tab Approval.</div>')+'<p class="mut">FR-SO-10, NFR-02. Kanal: di SINDI.</p>',
+()=>{const s=so[pick],no=may(s),pay=s.type=='keras'&&!s.paid;return chooser()+card(s)+(pick==0?table(['Invoice','Sisa','Jatuh tempo','Tanda terima'],[['INV-2611-0412',rp(18450000),'03-12 (sementara)','Kosong'],['INV-2611-0587',rp(22100000),'10-12 (sementara)','Kosong'],['INV-2611-0733',rp(15870000),'17-12 (sementara)','Kosong']])+'<p>Dana belum teralokasi: Rp 0 (contoh)</p>':'')+
+ (no?`<p class="bad">${no}</p>`:'')+(pay?'<p class="bad">Setujui nonaktif sampai ada pembayaran baru.</p><button data-a="pay">Simulasikan pembayaran dialokasikan</button>':'')+
+ `<label>Alasan keputusan (minimal 10 karakter)<textarea id="why"></textarea></label><button class="pri" data-a="Disetujui" ${no||pay?'disabled':''}>Setujui SO</button> <button data-a="Ditolak" ${no?'disabled':''}>Tolak SO</button><p class="mut">FR-SO-04, 05, 06. Validasi V-12 sampai V-14. Hak akses wajib dicek di server.</p>`},
+()=>`<label>Status <select id="f"><option>Semua</option><option>Disetujui</option><option>Ditolak</option></select></label><div id="lap">${report('Semua')}</div><p class="mut">FR-LP-01, FR-LP-03: log tidak bisa diubah. Versi asli punya filter periode, pelanggan, approver, alasan, dan ekspor Excel.</p>`,
+()=>'<h2>Piutang lewat jatuh tempo (daftar Finance)</h2>'+[['Oktober',640],['November',870]].map(([b,v])=>`<div>${b}: Rp ${v} juta</div><div class="bar" style="width:${v/10}%"></div>`).join('')+'<p>Rp 410 juta berada pada 12 toko dengan tunggakan di atas 60 hari.</p><p class="mut">Opsional (BN-23), belum masuk SRS. Definisi angka masih harus disepakati.</p>',
+()=>{const e=role()=='Manager Keuangan';return (e?'':'<p class="bad">Hanya Manager Keuangan yang bisa mengubah.</p>')+Object.entries(par).map(([k,v])=>`<label>${k} <input type="number" min="0" step="1" data-k="${k}" value="${v}" ${e?'':'disabled'}></label>`).join('')+table(['Waktu','Parameter','Lama','Baru'],hist)+'<p class="mut">FR-LP-02, V-15. Di demo ini hanya Batas A yang memengaruhi Approval.</p>'}];
+views.push(
+()=>`<div class="box" id="form"><label>Toko <select id="in-t"><option value="0">Swalayan Sumber Rejeki</option><option value="3">Toko Makmur Jaya</option></select></label><label>Nilai SO (Rp) <input id="in-n" type="number" min="1" placeholder="contoh 18800000"></label><button class="pri" data-a="save">Simpan SO</button></div>${baru?card(baru):'<p class="mut">Hasil pengecekan muncul di sini setelah SO disimpan.</p>'}<p class="mut">FR-SO-01: dicek saat disimpan.</p>`,
+()=>{const x=so[0],ok=x.st=='Disetujui';return `<div class="box" id="hasil"><b>${x.toko}</b><br>${x.id}, ${rp(x.n)}<br>Status akhir: <b class="${ok?'ok':'bad'}">${x.st}</b><br>Surat jalan: <b>${ok?'boleh dicetak gudang':'belum boleh dicetak'}</b>`+(ok?`<br>Diputuskan: Manager Keuangan<br>Alasan: ${log[0]?log[0][6]:'-'}<br>Notifikasi: terkirim ke salesman<br>Laporan: tercatat`:'')+'</div>'}
+);
+let hasilImpor=[];
+function add(k,n){const c=so[k],hari=k?4:7,sisa=k?37800:18450000,telat=hari>par['Toleransi (hari)']&&sisa>par['Ambang sisa (Rp)'],terbuka=so.slice(4).filter(x=>x.toko==c.toko&&x.st=='Dirilis').reduce((t,x)=>t+x.n,0),lebih=c.ar+terbuka+n-c.lim;
+ const x={id:'SO-BARU-'+(so.length-3),toko:c.toko,n,ar:c.ar,lim:c.lim,type:lebih>0?'limit':telat?'telat':'',st:lebih>0||telat?'Terblokir':'Dirilis',why:lebih>0?'Melebihi limit '+rp(lebih):telat?'Lewat jatuh tempo melebihi toleransi':'Lolos: tidak ada pemicu, gudang boleh kirim'};so.push(x);return x}
+const sah=n=>Number.isInteger(n)&&n>0;
+function save(){const n=Number($('#in-n').value);if(!sah(n)){msg='Isi nilai SO dengan angka lebih dari 0.';return}baru=add(+$('#in-t').value,n);msg='SO disimpan. Hasil: '+baru.st+'.'}
+function impor(){const rows=$('#csv').value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^toko[;,]/i.test(x));if(!rows.length){msg='Pilih berkas CSV atau tempel datanya dulu.';return}
+ hasilImpor=rows.map((r,i)=>{const c=r.split(/[;,]/).map(x=>x.trim()),k=[0,3].find(j=>so[j].toko.toLowerCase()==c[0].toLowerCase()),n=Number(c[1]);
+  if(c.length!=2||k===undefined||!sah(n))return[i+1,esc(c[0]),esc(c[1]||''),'Ditolak impor',k===undefined?'Toko tidak dikenal':'Format atau nilai tidak valid'];
+  const x=add(k,n);return[i+1,x.toko,rp(n),x.st,x.why]});
+ msg=`Impor selesai: ${hasilImpor.filter(r=>r[3]=='Dirilis').length} Dirilis, ${hasilImpor.filter(r=>r[3]=='Terblokir').length} Terblokir, ${hasilImpor.filter(r=>r[3]=='Ditolak impor').length} ditolak.`}
+const CONTOH='toko;nilai\nToko Makmur Jaya;3000000\nSwalayan Sumber Rejeki;18800000\nToko Tidak Ada;1000000';
+views[6]=(f=>()=>f()+`<div class="box"><b>Impor banyak SO dari CSV</b><p class="mut">Satu baris satu SO: toko;nilai (angka tanpa titik). Tiap baris dicek seperti input biasa.</p><input type="file" id="file" accept=".csv,text/csv"><textarea id="csv" placeholder="toko;nilai"></textarea><button data-a="contoh">Isi data contoh</button> <button class="pri" data-a="impor">Impor dan cek</button>${hasilImpor.length?table(['Baris','Toko','Nilai','Hasil','Keterangan'],hasilImpor):''}</div>`)(views[6]);
+function report(f){return table(['SO','Pelanggan','Nilai','Keputusan','Pemutus','Waktu','Alasan'],log.filter(r=>f=='Semua'||r[3]==f))}
+const esc=t=>t.replace(/[<>&"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function draw(){$('#nav').innerHTML=[6,0,1,2,3,4,5,7].map(i=>`<button data-t="${i}" aria-current="${i==tab}">${tabs[i]}</button>`).join('');$('#view').innerHTML=`<h2>${tabs[tab]}</h2><p role="status">${msg}</p>`+views[tab]()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=so[pick],a=b.dataset.a;msg='';
+ if(b.dataset.t)tab=+b.dataset.t;
+ else if(a=='save')save();
+ else if(a=='contoh'){$('#csv').value=CONTOH;return}
+ else if(a=='impor')impor();
+ else if(a=='pay'){s.paid=1;msg='Pembayaran contoh dialokasikan.'}
+ else if(a=='rek'){const t=$('#rek').value.trim();if(t){notif.unshift(`Rekomendasi untuk ${s.id}: ${esc(t)}`);msg='Rekomendasi terkirim ke approver.'}else msg='Isi rekomendasi dulu.'}
+ else if(a){const t=$('#why').value.trim();if(t.length<10){msg='Isi alasan keputusan, minimal 10 karakter.';$('[role=status]').textContent=msg;return}
+  if(may(s))return;s.st=a;log.push([s.id,s.toko,rp(s.n),a,role(),new Date().toLocaleString('id-ID'),esc(t)]);notif.unshift(`${s.id}, ${s.toko}: ${a}. Alasan: ${esc(t)}`);msg=`SO ${a.toLowerCase()}. Notifikasi terkirim (lihat tab Notifikasi).`}
+ draw()});
+document.addEventListener('change',e=>{const x=e.target;msg='';
+ if(x.id=='file'){const f=x.files[0];if(f)f.text().then(t=>$('#csv').value=t)}else if(x.id=='pick'){pick=+x.value;draw()}else if(x.id=='role')draw();else if(x.id=='f')$('#lap').innerHTML=report(x.value);
+ else if(x.dataset.k){const v=Number(x.value),k=x.dataset.k;if(x.value===''||v<0||!Number.isInteger(v))msg='Nilai tidak valid.';else{hist.push([new Date().toLocaleTimeString('id-ID'),k,par[k],v]);par[k]=v;msg='Parameter disimpan.'}draw()}});
+draw();
+let cur=-1,timer,typer,paused=false;const init=JSON.stringify(so),ALASAN='Disetujui sekali, limit akan ditinjau';
+function reset(){JSON.parse(init).forEach((s,i)=>so[i]=s);log.length=notif.length=hist.length=0;par['Batas A (Rp, contoh)']=5000000;par['Toleransi (hari)']=14;par['Ambang sisa (Rp)']=50000;so.length=4;baru=null;hasilImpor=[];pick=0;msg=''}
+function lit(k){document.querySelectorAll('#flow .on').forEach(x=>x.classList.remove('on'));k.split(' ').filter(Boolean).forEach(id=>document.getElementById(id).classList.add('on'))}
+function approve(){const s=so[0];if(s.st!='Terblokir')return;s.st='Disetujui';log.push([s.id,s.toko,rp(s.n),s.st,'Manager Keuangan',new Date().toLocaleString('id-ID'),ALASAN]);notif.unshift(`${s.id}, ${s.toko}: Disetujui. Alasan: ${ALASAN}`)}
+// [tab, peran, target, alur, judul, yang terjadi, catatan developer]
+const steps=[
+[6,'Salesman','#form','ns','Salesman input SO','Pilih toko Swalayan Sumber Rejeki dan isi nilai SO Rp 18.800.000.','Field minimal: pelanggan dan nilai SO.'],
+[6,'Salesman','[data-a="save"]','ns p1 nc','Tekan Simpan SO','Begitu disimpan, SINDI langsung mengecek aturan kredit.','FR-SO-01: jalankan V-01 sampai V-07. Bila error, SO tetap Menunggu Validasi (NFR-03).'],
+[0,'Salesman','#view .box','nc p3 nt','SO terblokir karena limit','Piutang Rp 56.420.000 ditambah SO Rp 18.800.000 melebihi limit Rp 60.000.000 sebesar Rp 15.220.000.','FR-SO-02: simpan alasan, invoice terkait, dan angka hitungan saat itu.'],
+[2,'Supervisor AR','#view p.bad','p4 na','Supervisor AR tidak bisa menyetujui','SO yang melebihi limit di luar kewenangannya, jadi tombol Setujui mati.','FR-SO-05 dan NFR-05: hak akses diperiksa di server, bukan hanya di tombol.'],
+[2,'Manager Keuangan','#why','na','Manager Keuangan menulis alasan','Keputusan tidak bisa disimpan tanpa alasan.','V-12: alasan wajib, minimal 10 karakter.'],
+[2,'Manager Keuangan','[data-a="Disetujui"]','na','Tekan Setujui SO','Demo menekan tombol ini pada langkah berikutnya.','V-13 dan V-14: status masih Terblokir dan pembuat SO bukan penyetuju.'],
+[2,'Manager Keuangan','#view .box','p5 ng','Status menjadi Disetujui','SO sekarang boleh dicetak surat jalannya oleh gudang.','FR-DO-01. FR-SO-12: persetujuan berlaku 3 hari kerja.'],
+[1,'Salesman','#view .box','','Salesman diberi tahu','Notifikasi memuat nomor SO, toko, status, dan alasan.','FR-SO-10 dan NFR-02: muncul paling lambat 1 menit.'],
+[3,'Manager Keuangan','#lap','','Keputusan tercatat','Pemutus, waktu, dan alasan masuk laporan.','FR-LP-01 dan FR-LP-03: log tidak bisa diubah atau dihapus.'],
+[7,'Manager Keuangan','#hasil','p5 ng','Hasil akhir','SO Rp 18,8 juta disetujui, surat jalan boleh dicetak, salesman diberi tahu, dan keputusan tercatat.','FR-DO-01: hanya SO Dirilis atau Disetujui yang bisa dicetak.']];
+const veils=[0,1,2,3,4].map(()=>{const d=document.createElement('div');d.className='veil';d.hidden=true;document.body.append(d);return d});
+veils[4].style.cssText='background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none';
+const ring=document.createElement('div'),tip=document.createElement('div');ring.id='ring';tip.id='tip';tip.setAttribute('role','dialog');tip.setAttribute('aria-live','polite');ring.hidden=tip.hidden=true;document.body.append(ring,tip);
+function box(d,l,t,w,h){Object.assign(d.style,{left:l+'px',top:t+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'})}
+function place(){if(cur<0)return;const el=$(steps[cur][2]);if(!el)return;const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,x=Math.max(r.left-8,0),y=Math.max(r.top-8,0),x2=Math.min(r.right+8,W),y2=Math.min(r.bottom+8,H);
+box(veils[0],0,0,W,y);box(veils[1],0,y2,W,H-y2);box(veils[2],0,y,x,y2-y);box(veils[3],x2,y,W-x2,y2-y);box(veils[4],x,y,x2-x,y2-y);box(ring,x,y,x2-x-6,y2-y-6);
+const h=tip.offsetHeight;tip.style.top=(H-y2>h+16?y2+12:y>h+16?y-h-12:H-h-12)+'px'}
+function show(i){clearTimeout(timer);clearInterval(typer);if(i>=steps.length)return stop();cur=i;const[t,r,sel,flow,judul,isi,dev]=steps[i];
+if(i>=6)approve();else{so[0].st='Terblokir';log.length=notif.length=0}
+tab=t;$('#role').value=r;pick=0;msg='';draw();lit(flow);
+const f=$('#in-n');if(f){const v='18800000';if(i==0){let n=0;typer=setInterval(()=>{f.value=v.slice(0,++n);if(n>=v.length)clearInterval(typer)},120)}else f.value=v}
+const w=$('#why');if(w){if(i==4){let n=0;typer=setInterval(()=>{w.value=ALASAN.slice(0,++n);if(n>=ALASAN.length)clearInterval(typer)},50)}else if(i==5)w.value=ALASAN}
+tip.innerHTML=`<div class="mut">Langkah ${i+1} dari ${steps.length}</div><div style="display:flex;align-items:center;gap:10px;margin:6px 0 10px;padding:8px 12px;border-radius:10px;color:#fff;background:${{Salesman:'#1f5c8a','Supervisor AR':'#8a5a12','Manager Keuangan':'#1f4d3f'}[r]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><span>Masuk sebagai <b>${r}</b>${i&&steps[i-1][1]!=r?' (ganti pengguna)':''}</span></div><h3>${judul}</h3><p>${isi}</p><small>Untuk developer: ${dev}</small><button data-d="back" ${i?'':'disabled'}>Kembali</button><button data-d="pause">${paused?'Putar':'Jeda'}</button><button data-d="next">${i==steps.length-1?'Selesai':'Lanjut'}</button><button data-d="stop">Tutup</button>`;
+[...veils,ring,tip].forEach(d=>d.hidden=false);const el=$(sel);el.scrollIntoView({block:el.offsetHeight>innerHeight*.5?'start':'center'});place();
+if(!paused)timer=setTimeout(show,7000,i+1)}
+function stop(){clearTimeout(timer);clearInterval(typer);cur=-1;[...veils,ring,tip].forEach(d=>d.hidden=true);lit('')}
+$('#demo').onclick=e=>{e.stopPropagation();reset();paused=false;show(0)};
+tip.onclick=e=>{e.stopPropagation();const a=e.target.dataset.d;if(a=='next')show(cur+1);else if(a=='back')show(cur-1);else if(a=='stop')stop();else if(a=='pause'){paused=!paused;clearTimeout(timer);e.target.textContent=paused?'Putar':'Jeda';if(!paused)timer=setTimeout(show,4000,cur+1)}};
+addEventListener('resize',place);addEventListener('scroll',place,true);addEventListener('keydown',e=>{if(e.key=='Escape')stop()});
+</script></body></html>
